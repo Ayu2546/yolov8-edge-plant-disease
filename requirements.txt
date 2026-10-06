@@ -1,1 +1,2 @@
+# YOLOv8 training and evaluation
 ultralytics==8.4.155
