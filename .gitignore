@@ -217,6 +217,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
 # Dataset
 /data/
 
