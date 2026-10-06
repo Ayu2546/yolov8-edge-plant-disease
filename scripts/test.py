@@ -28,7 +28,7 @@ def main():
         device=0,
         workers=8,
         plots=True,
-        name="yolov8n-cls-test",
+        name=f"{model_name}-test",
     )
 
     print(f"Top-1 Accuracy: {metrics.top1}")
