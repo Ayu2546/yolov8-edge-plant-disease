@@ -1,6 +1,10 @@
 # yolov8-edge-plant-disease
 
-This project evaluates the effects of YOLOv8 model size and quantization on plant disease classification performance on edge devices.
+This project evaluates the effects of YOLOv8 model size and quantization on plant disease classification performance on a Raspberry Pi 5.
+
+The study compares YOLOv8n, YOLOv8s, YOLOv8m, YOLOv8l, and YOLOv8x classification models using FP32 and INT8 precision.
+
+Performance is evaluated in terms of classification accuracy, inference time, memory usage, and model size.
 
 ## Training Environment
 
