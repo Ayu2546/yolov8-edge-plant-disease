@@ -1,8 +1,6 @@
-from pathlib import Path
 import random
-
-# Copy files.
 import shutil
+from pathlib import Path
 
 
 # Set a seed for reproducible randomization.
