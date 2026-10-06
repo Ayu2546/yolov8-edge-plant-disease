@@ -1,6 +1,4 @@
-# Parse command-line arguments.
 import argparse
-
 from ultralytics import YOLO
 
 
