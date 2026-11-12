@@ -3,7 +3,39 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 from PIL import Image
-from ultralytics.data.augment import classify_transforms
+
+
+def preprocess_image(image, size=224):
+    """Preprocess an image for YOLOv8 classification."""
+    width, height = image.size
+
+    # Resize the shorter side to the target size.
+    if width <= height:
+        new_width = size
+        new_height = int(size * height / width)
+    else:
+        new_height = size
+        new_width = int(size * width / height)
+
+    image = image.resize(
+        (new_width, new_height),
+        Image.Resampling.BILINEAR,
+    )
+
+    # Center crop.
+    left = int(round((new_width - size) / 2.0))
+    top = int(round((new_height - size) / 2.0))
+
+    image = image.crop(
+        (left, top, left + size, top + size)
+    )
+
+    # Convert to a normalized float32 array.
+    array = np.asarray(image, dtype=np.float32) / 255.0
+
+    # HWC -> CHW -> NCHW
+    array = np.transpose(array, (2, 0, 1))
+    return np.ascontiguousarray(array[None, ...])
 
 
 def main():
@@ -48,9 +80,7 @@ def main():
 
     # Preprocess the image.
     image = Image.open(image_path).convert("RGB")
-    transform = classify_transforms(size=224)
-    input_data = transform(image).unsqueeze(0).numpy()
-    input_data = input_data.astype(np.float32)
+    input_data = preprocess_image(image, size=224)
 
     print(f"Image: {image_path}")
 
