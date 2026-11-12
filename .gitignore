@@ -150,7 +150,7 @@ activemq-data/
 # Environments
 .env
 .envrc
-.venv
+.venv/
 env/
 venv/
 ENV/
@@ -225,8 +225,9 @@ Desktop.ini
 # Dataset
 /data/
 
-# YOLO model weights
+# Model weights
 *.pt
+*.onnx
 
 # YOLO training results
 /runs/
