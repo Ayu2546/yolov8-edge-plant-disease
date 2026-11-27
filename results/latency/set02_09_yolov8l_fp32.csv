@@ -1,0 +1,2 @@
+model,precision,mean_ms,median_ms,std_ms,min_ms,max_ms,p95_ms,size_mb,start_temp_c,end_temp_c,throttled_before,throttled_after
+yolov8l-cls,fp32,163.23437447993456,160.81259249949653,4.875042135158481,159.8947689999477,191.2979019998602,171.1052849499083,144.804898,34.5,54.3,0x0,0x0

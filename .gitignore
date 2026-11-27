@@ -231,3 +231,6 @@ Desktop.ini
 
 # YOLO training results
 /runs/
+
+# Temporary experimental results
+/results/*_trial*/
