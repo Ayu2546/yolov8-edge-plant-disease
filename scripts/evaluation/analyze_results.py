@@ -127,6 +127,64 @@ def aggregate_memory(memory):
     )
 
 
+def calculate_quantization_effects(summary):
+    """Calculate the effects of INT8 quantization."""
+
+    fp32 = (
+        summary[summary["precision"] == "FP32"]
+        .set_index("model")
+        .reindex(MODELS)
+    )
+
+    int8 = (
+        summary[summary["precision"] == "INT8"]
+        .set_index("model")
+        .reindex(MODELS)
+    )
+
+    metrics = {
+        "size_mb": "size_reduction_pct",
+        "latency_mean_ms": "latency_reduction_pct",
+        "peak_rss_mean_mib": "memory_reduction_pct",
+    }
+
+    columns = [*metrics, "accuracy"]
+
+    # Validate measurements
+    if (
+        fp32[columns].isna().any().any()
+        or int8[columns].isna().any().any()
+    ):
+        raise ValueError("Missing FP32 or INT8 measurements")
+
+    if (
+        not fp32[list(metrics)].gt(0).all().all()
+        or not int8[list(metrics)].gt(0).all().all()
+    ):
+        raise ValueError("Invalid resource measurements")
+
+    effects = pd.DataFrame(index=fp32.index)
+
+    # Calculate reduction rates
+    for metric, output_column in metrics.items():
+        effects[output_column] = (
+            1 - int8[metric] / fp32[metric]
+        ) * 100
+
+    # Calculate inference speedup
+    effects["speedup"] = (
+        fp32["latency_mean_ms"]
+        / int8["latency_mean_ms"]
+    )
+
+    # Calculate accuracy change in percentage points
+    effects["accuracy_change_pp"] = (
+        int8["accuracy"] - fp32["accuracy"]
+    ) * 100
+
+    return effects.reset_index()
+
+
 def main():
     print("Analyzing experimental results...\n")
 
@@ -235,6 +293,21 @@ def main():
 
     print(f"\n[OK] Saved: {output_path}")
     print(f"[OK] Total models: {len(summary)}")
+
+    # 9. Calculate quantization effects
+    effects = calculate_quantization_effects(summary)
+
+    # 10. Save quantization effects
+    effects_path = OUTPUT_DIR / "quantization_effects.csv"
+
+    effects.to_csv(effects_path, index=False)
+
+    # 11. Display quantization effects
+    print("\n=== Quantization Effects ===\n")
+
+    print(effects.round(4).to_string(index=False))
+
+    print(f"\n[OK] Saved: {effects_path}")
 
 
 if __name__ == "__main__":
