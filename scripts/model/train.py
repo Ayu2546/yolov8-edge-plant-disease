@@ -1,33 +1,66 @@
 import argparse
+from pathlib import Path
+
 from ultralytics import YOLO
 
 
 def main():
-    # Parse command-line arguments.
     parser = argparse.ArgumentParser()
 
-    # Specify a YOLO classification model to train (e.g., yolov8n-cls.pt).
     parser.add_argument(
         "--model",
         type=str,
         required=True,
     )
 
+    parser.add_argument(
+        "--dataset",
+        choices=["strawberry", "tomato"],
+        default="strawberry",
+    )
+
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=50,
+    )
+
+    parser.add_argument(
+        "--batch",
+        type=int,
+        default=32,
+    )
+
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=8,
+    )
+
     args = parser.parse_args()
 
-    # Load the specified YOLO classification model.
+    data_dir = Path("data") / args.dataset
+
+    if not data_dir.is_dir():
+        raise FileNotFoundError(data_dir)
+
+    # Separate training results by dataset.
+    project_dir = (
+        Path("runs/classify") / args.dataset
+    ).resolve()
+
     model = YOLO(args.model)
 
-    # Train the model.
     model.train(
-        data="data/strawberry",
-        epochs=50,
+        data=str(data_dir.resolve()),
+        epochs=args.epochs,
         imgsz=224,
-        batch=32,
+        batch=args.batch,
         device=0,
-        workers=8,
+        workers=args.workers,
         seed=42,
-        name=args.model.replace(".pt", ""),
+        project=str(project_dir),
+        name=Path(args.model).stem,
     )
 
 
