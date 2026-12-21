@@ -15,7 +15,7 @@ def main():
 
     parser.add_argument(
         "--dataset",
-        choices=["strawberry", "tomato"],
+        choices=["strawberry", "strawberry_v2", "tomato"],
         default="strawberry",
     )
 
