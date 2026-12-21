@@ -1,0 +1,6 @@
+model,top1_accuracy
+yolov8n-cls,1.0
+yolov8s-cls,1.0
+yolov8m-cls,1.0
+yolov8l-cls,1.0
+yolov8x-cls,1.0
