@@ -107,11 +107,6 @@ def main():
             f"yolov8{model}-cls/weights"
         )
 
-        if args.dataset == "strawberry" and not model_dir.is_dir():
-            model_dir = Path(
-                f"runs/classify/yolov8{model}-cls/weights"
-            )
-
         for precision in precisions:
             model_path = model_dir / (
                 f"best_{precision.lower()}.onnx"
