@@ -1,2 +1,0 @@
-model,precision,total,correct,accuracy,healthy_accuracy,diseased_accuracy
-yolov8n,FP32,755,755,1.0,1.0,1.0
