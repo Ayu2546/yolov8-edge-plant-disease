@@ -1,0 +1,6 @@
+model,precision,total,correct,accuracy,healthy_accuracy,diseased_accuracy
+yolov8n,FP32,755,755,1.0,1.0,1.0
+yolov8s,FP32,755,755,1.0,1.0,1.0
+yolov8m,FP32,755,755,1.0,1.0,1.0
+yolov8l,FP32,755,755,1.0,1.0,1.0
+yolov8x,FP32,755,755,1.0,1.0,1.0
