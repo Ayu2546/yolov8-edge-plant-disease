@@ -3,46 +3,53 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
-parser = argparse.ArgumentParser()
 
-parser.add_argument(
-    "--model",
-    type=str,
-    choices=["n", "s", "m", "l", "x"],
-    required=True,
-)
+def main():
+    parser = argparse.ArgumentParser()
 
-parser.add_argument(
-    "--dataset",
-    choices=["strawberry", "strawberry_v2", "tomato"],
-    required=True,
-)
+    parser.add_argument(
+        "--model",
+        choices=["n", "s", "m", "l", "x"],
+        required=True,
+    )
 
-args = parser.parse_args()
+    parser.add_argument(
+        "--dataset",
+        choices=["strawberry", "strawberry_v2", "tomato"],
+        required=True,
+    )
 
-model_path = (
-    Path("runs/classify")
-    / args.dataset
-    / f"yolov8{args.model}-cls"
-    / "weights"
-    / "best.pt"
-)
+    args = parser.parse_args()
 
-if not model_path.is_file():
-    raise FileNotFoundError(f"Model not found: {model_path}")
+    model_path = (
+        Path("runs/classify")
+        / args.dataset
+        / f"yolov8{args.model}-cls"
+        / "weights"
+        / "best.pt"
+    )
 
-model = YOLO(str(model_path))
+    if not model_path.is_file():
+        raise FileNotFoundError(model_path)
 
-exported_path = model.export(
-    format="onnx",
-    imgsz=224,
-    batch=1,
-    quantize=32,
-)
+    output_path = model_path.with_name("best_fp32.onnx")
 
-exported_path = Path(exported_path)
-output_path = exported_path.with_name("best_fp32.onnx")
+    if output_path.exists():
+        raise FileExistsError(output_path)
 
-exported_path.replace(output_path)
+    model = YOLO(str(model_path))
 
-print(f"Exported: {output_path}")
+    exported_path = model.export(
+        format="onnx",
+        imgsz=224,
+        batch=1,
+        quantize=32,
+    )
+
+    Path(exported_path).replace(output_path)
+
+    print(f"Exported: {output_path}")
+
+
+if __name__ == "__main__":
+    main()
