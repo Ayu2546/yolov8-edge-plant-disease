@@ -1,0 +1,2 @@
+model,precision,mean_ms,median_ms,std_ms,min_ms,max_ms,p95_ms,size_mb,start_temp_c,end_temp_c,throttled_before,throttled_after
+yolov8l-cls,int8,63.105514050039346,62.706903998332564,1.5273205314300131,62.32387799900607,70.30001900056959,66.32056615053443,36.389607,36.2,50.5,0x0,0x0
