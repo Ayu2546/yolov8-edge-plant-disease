@@ -1,0 +1,2 @@
+model,precision,mean_ms,median_ms,std_ms,min_ms,max_ms,p95_ms,size_mb,start_temp_c,end_temp_c,throttled_before,throttled_after,peak_rss_kib,peak_rss_mib
+yolov8n-cls,fp32,7.420807780072209,7.3200914994231425,0.4465274007732971,7.227851001516683,11.15791299889679,7.962274550482107,5.779298,38.4,44.4,0x0,0x0,78672,76.828125
