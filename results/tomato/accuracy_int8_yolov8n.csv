@@ -1,0 +1,2 @@
+model,precision,total,correct,accuracy,healthy_accuracy,diseased_accuracy
+yolov8n,INT8,755,749,0.9920529801324504,0.9602649006622517,1.0
