@@ -1,2 +1,5 @@
 # YOLOv8 training and evaluation
 ultralytics==8.4.155
+
+# Experimental results analysis
+pandas==3.1.2
